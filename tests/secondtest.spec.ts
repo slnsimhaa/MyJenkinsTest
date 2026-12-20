@@ -5,4 +5,5 @@ test('Google Title Test', async ({ page }) => {
   await expect(page).toHaveTitle('Google');
   await expect(page).toHaveURL('https://www.google.com/')
   console.log("Google Tested")
+  console.log("Test completed successfully")
 });
