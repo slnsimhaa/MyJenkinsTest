@@ -22,6 +22,11 @@ pipeline {
                 bat 'npx playwright test'
             }
         }
+        stage('Generate Allure Report') {
+            steps {
+                bat 'npx allure generate allure-results --clean -o allure-report'
+            }
+        }
     }
 
     // BUILD NOTIFICATIONS
@@ -50,6 +55,11 @@ pipeline {
         }
 
         always {
+             echo 'Publishing Allure Report'
+
+            allure([
+                results: [[path: 'allure-results']]
+            ])
             echo 'Pipeline execution completed'
             echo "Build Number: ${BUILD_NUMBER}"
             echo "Build Status: ${currentBuild.currentResult}"
